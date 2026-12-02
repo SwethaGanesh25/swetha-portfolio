@@ -1,0 +1,48 @@
+---
+const nav = [
+  { href: '/projects', label: 'Projects', index: '01', mobile: true },
+  { href: '/#experience', label: 'Experience', index: '02', mobile: false },
+  { href: '/#contact', label: 'Contact', index: '03', mobile: false },
+];
+
+const path = Astro.url.pathname;
+---
+
+<header class="sticky top-0 z-50 border-b border-line bg-paper/85 backdrop-blur">
+  <nav class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4" aria-label="Main">
+    <a href="/" class="flex items-baseline gap-3">
+      <span class="font-semibold tracking-tight">Swetha Ganesh</span>
+      <span class="mono-label hidden md:inline">Full Stack · Chennai</span>
+    </a>
+
+    <ul class="flex items-center gap-5 sm:gap-7">
+      {nav.map(({ href, label, index, mobile }) => {
+        const active = href === '/projects' && path.startsWith('/projects');
+        return (
+          <li class:list={[!mobile && 'hidden sm:block']}>
+            <a
+              href={href}
+              aria-current={active ? 'page' : undefined}
+              class:list={[
+                'font-mono text-xs uppercase tracking-wider transition-colors hover:text-signal',
+                active ? 'text-signal' : 'text-ink',
+              ]}
+            >
+              <span class="mr-1 text-muted">{index}</span>{label}
+            </a>
+          </li>
+        );
+      })}
+      <li>
+        <a
+          href="/resume.pdf"
+          target="_blank"
+          rel="noopener"
+          class="border border-ink px-3 py-1.5 font-mono text-xs uppercase tracking-wider transition-colors hover:bg-ink hover:text-paper"
+        >
+          Resume ↗
+        </a>
+      </li>
+    </ul>
+  </nav>
+</header>
