@@ -12,8 +12,8 @@ const layers = [
 ---
 
 <BaseLayout>
-  <section class="mx-auto max-w-6xl px-6 pt-16 pb-24 sm:pt-24">
-    <div class="grid items-end gap-12 lg:grid-cols-[1fr_20rem]">
+  <section class="mx-auto max-w-6xl px-6 pt-14 pb-24 sm:pt-20">
+    <div class="grid items-center gap-12 lg:grid-cols-[1fr_20rem]">
       <div>
         <p class="mono-label">Full Stack Developer — Chennai, India</p>
 
@@ -33,10 +33,10 @@ const layers = [
           <Image
             src={portrait}
             alt="Portrait of Swetha Ganesh"
-            widths={[320, 480, 640]}
+            widths={[320, 480, 600]}
             sizes="20rem"
             loading="eager"
-            class="aspect-[4/5] w-full object-cover"
+            class="aspect-[4/5] w-full object-cover object-top"
           />
         </div>
         <figcaption class="mono-label mt-3 flex justify-between">
@@ -52,12 +52,17 @@ const layers = [
           <p class="mono-label">{String(i + 1).padStart(2, '0')} · {layer}</p>
           <p class="mt-3 font-medium">{tech}</p>
           {i < layers.length - 1 && (
-            <span
-              class="absolute top-1/2 -right-2.5 z-10 hidden -translate-y-1/2 bg-paper px-0.5 font-mono text-sm text-signal sm:block"
+            <svg
+              class="absolute top-1/2 -right-3 z-10 hidden size-6 -translate-y-1/2 border border-line bg-paper p-1 text-signal sm:block"
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="square"
               aria-hidden="true"
             >
-              →
-            </span>
+              <path d="M2 8h11M9 4l4 4-4 4" />
+            </svg>
           )}
         </li>
       ))}
