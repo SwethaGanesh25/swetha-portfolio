@@ -1,0 +1,153 @@
+---
+const experience = [
+  {
+    company: 'extendedIDEA',
+    location: 'Pallavaram, Chennai',
+    roles: [
+      { title: 'Full Stack Developer', period: 'Oct 2026 — Present' },
+      { title: 'Graduate Engineer Trainee', period: 'Aug 2026 — Oct 2026' },
+    ],
+    summary:
+      'Build and deploy React and Django REST applications on a VPS, and develop WordPress sites for client businesses. Own features from design through production release.',
+    stack: ['React.js', 'Django REST', 'WordPress', 'Linux VPS'],
+  },
+  {
+    company: 'ACSASS IT|ITES',
+    location: 'Perungudi, Chennai',
+    roles: [
+      { title: 'Software Developer', period: 'Mar 2026 — Jul 2026' },
+      { title: 'Software Engineer Intern', period: 'Feb 2026 — Mar 2026' },
+    ],
+    summary:
+      'Promoted from intern to full-time developer within a month. Built web applications across React, Django and Laravel.',
+    stack: ['React', 'Django', 'Laravel', 'PHP'],
+  },
+  {
+    company: 'Wright Logic',
+    location: 'Malaysia',
+    roles: [{ title: 'Web Developer (Intern)', period: 'Jan 2025 — May 2025' }],
+    summary: 'Built dynamic web applications with Laravel, with a focus on backend logic and performance.',
+    stack: ['Laravel', 'PHP', 'MySQL'],
+  },
+];
+---
+
+<section id="experience" class="border-t border-line">
+  <div class="mx-auto max-w-6xl px-6 py-20 sm:py-28">
+    <p class="mono-label">02 — Experience</p>
+    <h2 class="mt-5 max-w-2xl text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
+      Where I've built things.
+    </h2>
+
+    <div class="relative mt-14" data-timeline>
+      <div aria-hidden="true" class="absolute top-2 bottom-2 left-[7px] w-px bg-line"></div>
+      <div
+        aria-hidden="true"
+        data-timeline-fill
+        class="absolute top-2 bottom-2 left-[7px] w-px origin-top bg-signal"
+        style="transform: scaleY(0)"
+      >
+      </div>
+
+      <ol class="space-y-16">
+        {experience.map(({ company, location, roles, summary, stack }) => (
+          <li data-timeline-item class="group relative pl-10 md:pl-14">
+            <span
+              aria-hidden="true"
+              class="absolute top-1 left-0 size-[15px] rounded-full border-2 border-line bg-paper transition-all duration-500 group-[.is-active]:border-signal group-[.is-active]:bg-signal group-[.is-active]:shadow-[0_0_0_6px] group-[.is-active]:shadow-signal/15"
+            >
+            </span>
+
+            <div class="grid gap-6 opacity-40 transition-opacity duration-700 group-[.is-active]:opacity-100 md:grid-cols-[13rem_1fr_13rem] md:gap-10">
+              <div>
+                <p class="font-semibold">{company}</p>
+                <p class="mono-label mt-2">{location}</p>
+              </div>
+
+              <div>
+                <ul class="space-y-3">
+                  {roles.map(({ title, period }, i) => (
+                    <li class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+                      <span class:list={['font-medium', i > 0 && 'text-muted']}>
+                        {i === 0 && roles.length > 1 && <span class="mr-2 text-signal" aria-hidden="true">↑</span>}
+                        {title}
+                      </span>
+                      <span class="mono-label shrink-0">{period}</span>
+                    </li>
+                  ))}
+                </ul>
+                <p class="mt-5 max-w-prose leading-relaxed text-muted">{summary}</p>
+              </div>
+
+              <ul class="flex flex-wrap content-start gap-2">
+                {stack.map((tech) => (
+                  <li class="border border-line px-2 py-1 font-mono text-[0.6875rem] uppercase tracking-wider">
+                    {tech}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+
+    <div class="mt-16 grid gap-2 border-t border-line pt-8 md:grid-cols-[14rem_1fr] md:gap-10">
+      <p class="mono-label">Education</p>
+      <p>
+        <span class="font-medium">MCA, Guru Nanak College, Chennai</span>
+        <span class="text-muted"> · 2023 — 2025 · 87%</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<script>
+  let cleanup: (() => void) | undefined;
+
+  function initTimeline() {
+    cleanup?.();
+    cleanup = undefined;
+
+    const root = document.querySelector<HTMLElement>('[data-timeline]');
+    if (!root) return;
+
+    const fill = root.querySelector<HTMLElement>('[data-timeline-fill]');
+    const items = Array.from(root.querySelectorAll<HTMLElement>('[data-timeline-item]'));
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const update = () => {
+      const rect = root.getBoundingClientRect();
+      const trigger = window.innerHeight * 0.6;
+      const progress = reduceMotion ? 1 : Math.min(Math.max((trigger - rect.top) / rect.height, 0), 1);
+
+      if (fill) fill.style.transform = `scaleY(${progress})`;
+
+      const reach = rect.top + rect.height * progress;
+      items.forEach((item) => {
+        item.classList.toggle('is-active', reduceMotion || item.getBoundingClientRect().top + 12 <= reach);
+      });
+    };
+
+    let ticking = false;
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        update();
+        ticking = false;
+      });
+    };
+
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+
+    cleanup = () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }
+
+  document.addEventListener('astro:page-load', initTimeline);
+</script>

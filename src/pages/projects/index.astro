@@ -1,0 +1,48 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+
+const all = (await getCollection('projects', ({ data }) => !data.draft)).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+const featured = all.filter((p) => p.data.featured);
+const other = all.filter((p) => !p.data.featured);
+---
+
+<BaseLayout
+  title="Projects — Swetha Ganesh"
+  description="Client and personal projects built with React, Django REST and PostgreSQL, from first commit to production."
+>
+  <section class="mx-auto max-w-6xl px-6 pt-14 pb-24 sm:pt-20">
+    <p class="mono-label">01 — Projects</p>
+    <h1 class="mt-5 text-4xl font-semibold leading-[1.05] tracking-tight sm:text-6xl">
+      Things I've built<span class="text-signal">.</span>
+    </h1>
+
+    <div class="mt-14 border-b border-line">
+      {featured.map((project, i) => <ProjectCard project={project} index={i + 1} reverse={i % 2 === 1} />)}
+    </div>
+
+    {other.length > 0 && (
+      <div class="mt-20">
+        <p class="mono-label">Other work</p>
+        <ul class="mt-6 border-b border-line">
+          {other.map((project) => (
+            <li class="border-t border-line">
+              <a
+                href={`/projects/${project.id}`}
+                class="group flex flex-col gap-1 py-5 sm:flex-row sm:items-baseline sm:justify-between"
+              >
+                <span class="font-medium transition-colors group-hover:text-signal">{project.data.title}</span>
+                <span class="mono-label">
+                  {project.data.kind} · {project.data.year}
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )}
+  </section>
+</BaseLayout>

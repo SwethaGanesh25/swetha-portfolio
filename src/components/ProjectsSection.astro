@@ -1,0 +1,36 @@
+---
+import { getCollection } from 'astro:content';
+import ProjectCard from './ProjectCard.astro';
+
+const projects = (await getCollection('projects', ({ data }) => !data.draft && data.featured)).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+---
+
+<section id="projects" class="border-t border-line">
+  <div class="mx-auto max-w-6xl px-6 py-20 sm:py-28">
+    <div class="flex flex-wrap items-end justify-between gap-6">
+      <div>
+        <p class="mono-label">01 — Projects</p>
+        <h2 class="mt-5 text-3xl font-semibold leading-tight tracking-tight sm:text-5xl">
+          Selected work<span class="text-signal">.</span>
+        </h2>
+        <p class="mt-4 max-w-md text-muted">
+          Client and personal projects, from database design to production deployment.
+        </p>
+      </div>
+      <a
+        href="/projects"
+        class="inline-flex items-center gap-2 rounded-full border border-line px-5 py-2.5 text-sm font-semibold transition hover:border-signal hover:text-signal"
+      >
+        All projects <span aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    <div class="mt-10 border-b border-line">
+      {projects.map((project, i) => (
+        <ProjectCard project={project} index={i + 1} reverse={i % 2 === 1} />
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,9 +1,11 @@
 ---
+import { ClientRouter } from 'astro:transitions';
 import '@fontsource/ibm-plex-sans/400.css';
 import '@fontsource/ibm-plex-sans/500.css';
 import '@fontsource/ibm-plex-sans/600.css';
 import '@fontsource/ibm-plex-mono/400.css';
 import '@fontsource/ibm-plex-mono/500.css';
+import '@fontsource/anton/400.css';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -30,7 +32,7 @@ const ogImage = image ? new URL(image, base) : undefined;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#f6f6f3" />
+    <meta name="theme-color" content="#14211b" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -42,6 +44,15 @@ const ogImage = image ? new URL(image, base) : undefined;
     <meta property="og:url" content={canonical} />
     {ogImage && <meta property="og:image" content={ogImage} />}
     <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
+
+    <ClientRouter />
+
+    <script is:inline>
+      document.documentElement.classList.add('js');
+      document.addEventListener('astro:after-swap', () => {
+        document.documentElement.classList.add('js');
+      });
+    </script>
   </head>
   <body class="flex min-h-screen flex-col">
     <Header />
@@ -49,5 +60,27 @@ const ogImage = image ? new URL(image, base) : undefined;
       <slot />
     </main>
     <Footer />
+
+    <script>
+      let observer: IntersectionObserver | undefined;
+
+      function initReveal() {
+        observer?.disconnect();
+        observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer?.unobserve(entry.target);
+              }
+            });
+          },
+          { rootMargin: '0px 0px -10% 0px' },
+        );
+        document.querySelectorAll('[data-reveal]').forEach((item) => observer?.observe(item));
+      }
+
+      document.addEventListener('astro:page-load', initReveal);
+    </script>
   </body>
 </html>

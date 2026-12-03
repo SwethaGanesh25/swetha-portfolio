@@ -1,0 +1,82 @@
+---
+interface Layer {
+  layer: string;
+  tech: string;
+}
+
+interface Props {
+  layers: Layer[];
+  integrations?: string[];
+  compact?: boolean;
+  hoverable?: boolean;
+}
+
+const { layers, integrations = [], compact = false, hoverable = false } = Astro.props;
+
+const colsByCount: Record<number, string> = {
+  2: 'sm:grid-cols-2',
+  3: 'sm:grid-cols-3',
+  4: 'sm:grid-cols-4',
+  5: 'sm:grid-cols-5',
+};
+const cols = colsByCount[layers.length] ?? 'sm:grid-cols-4';
+---
+
+<div>
+  <ol class:list={['grid border border-line bg-paper', cols]}>
+    {layers.map(({ layer, tech }, i) => {
+      const delay = hoverable ? `transition-delay: ${i * 120}ms` : undefined;
+      return (
+        <li
+          class:list={[
+            'relative border-line not-last:border-b sm:not-last:border-r sm:not-last:border-b-0',
+            compact ? 'p-3' : 'p-5',
+            hoverable && 'transition-colors duration-300 group-hover/card:bg-signal/10',
+          ]}
+          style={delay}
+        >
+          <p class="mono-label">{String(i + 1).padStart(2, '0')} · {layer}</p>
+          <p
+            class:list={[
+              'font-medium',
+              compact ? 'mt-1.5 text-sm' : 'mt-3',
+              hoverable && 'transition-colors duration-300 group-hover/card:text-signal',
+            ]}
+            style={delay}
+          >
+            {tech}
+          </p>
+          {i < layers.length - 1 && (
+            <svg
+              class:list={[
+                'absolute top-1/2 z-10 hidden -translate-y-1/2 border border-line bg-paper text-signal sm:block',
+                compact ? '-right-2.5 size-5 p-0.5' : '-right-3 size-6 p-1',
+                hoverable && 'transition-colors duration-300 group-hover/card:bg-signal group-hover/card:text-paper',
+              ]}
+              style={delay}
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="square"
+              aria-hidden="true"
+            >
+              <path d="M2 8h11M9 4l4 4-4 4" />
+            </svg>
+          )}
+        </li>
+      );
+    })}
+  </ol>
+
+  {integrations.length > 0 && (
+    <div class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2">
+      <span class="mono-label">Integrations</span>
+      {integrations.map((name) => (
+        <span class="border border-dashed border-muted/50 px-2 py-0.5 font-mono text-[0.6875rem] uppercase tracking-wider">
+          {name}
+        </span>
+      ))}
+    </div>
+  )}
+</div>

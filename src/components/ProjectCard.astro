@@ -1,0 +1,123 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import StackStrip from './StackStrip.astro';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  index: number;
+  reverse?: boolean;
+}
+
+const { project, index, reverse = false } = Astro.props;
+const { title, kind, status, year, summary, architecture, accent, highlights, cover, liveUrl } = project.data;
+const href = `/projects/${project.id}`;
+const number = String(index).padStart(2, '0');
+const category = kind.split(' · ')[0];
+---
+
+<article data-reveal class="group/card grid items-center gap-8 border-t border-line py-14 lg:grid-cols-2 lg:gap-14">
+  <a
+    href={href}
+    data-spotlight
+    aria-hidden="true"
+    tabindex="-1"
+    class:list={['relative block aspect-[4/3] overflow-hidden rounded-2xl border border-line', reverse && 'lg:order-2']}
+    style={`--accent: ${accent}`}
+  >
+    {cover ? (
+      <img
+        src={cover}
+        alt=""
+        loading="lazy"
+        class="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover/card:scale-105"
+      />
+    ) : (
+      <div
+        class="absolute inset-0 transition-transform duration-700 group-hover/card:scale-105"
+        style="background: radial-gradient(120% 90% at 85% 10%, color-mix(in oklab, var(--accent) 55%, transparent), transparent 60%), radial-gradient(90% 80% at 0% 100%, color-mix(in oklab, var(--accent) 30%, transparent), transparent 70%), #0f1a15;"
+      >
+        <span class="pointer-events-none absolute -bottom-8 -left-2 font-display text-[9rem] leading-none text-ink/10 sm:text-[12rem]">
+          {number}
+        </span>
+
+        <div class="absolute inset-x-5 top-5 flex items-center justify-between sm:inset-x-7 sm:top-7">
+          <span class="mono-label rounded-full border border-ink/15 bg-paper/40 px-3 py-1 text-ink backdrop-blur">
+            {category}
+          </span>
+          {liveUrl && (
+            <span class="mono-label flex items-center gap-2 rounded-full bg-paper/60 px-3 py-1 text-ink backdrop-blur">
+              <span class="relative flex size-2">
+                <span class="absolute inline-flex size-full rounded-full bg-[#4ade80] opacity-70 motion-safe:animate-ping"></span>
+                <span class="relative inline-flex size-2 rounded-full bg-[#4ade80]"></span>
+              </span>
+              Live
+            </span>
+          )}
+        </div>
+
+        <p class="absolute inset-x-5 top-1/2 -translate-y-1/2 font-display text-4xl uppercase leading-[0.9] text-ink sm:inset-x-7 sm:text-6xl">
+          {title}
+        </p>
+
+        {highlights.length > 0 && (
+          <ul class="absolute inset-x-5 bottom-5 hidden flex-wrap gap-2 sm:inset-x-7 sm:bottom-7 sm:flex">
+            {highlights.map((item) => (
+              <li class="rounded-full border border-ink/15 bg-paper/50 px-3 py-1 text-xs text-ink backdrop-blur">
+                {item}
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    )}
+
+    <div
+      class="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover/card:opacity-100"
+      style="background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgb(255 255 255 / 0.12), transparent 70%)"
+    >
+    </div>
+  </a>
+
+  <div class:list={[reverse && 'lg:order-1']}>
+    <div class="flex flex-wrap items-center gap-x-5 gap-y-1">
+      <p class="font-mono text-sm text-signal">{number}</p>
+      <p class="mono-label">{kind}</p>
+      <p class="mono-label flex items-center gap-1.5">
+        <span class="inline-block size-1.5 rounded-full bg-signal" aria-hidden="true"></span>
+        {status}
+      </p>
+      <p class="mono-label">{year}</p>
+    </div>
+
+    <h3
+      transition:name={`project-title-${project.id}`}
+      class="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl"
+    >
+      <a href={href} class="transition-colors hover:text-signal">{title}</a>
+    </h3>
+
+    <p class="mt-4 max-w-xl leading-relaxed text-muted">{summary}</p>
+
+    <div class="mt-7">
+      <StackStrip layers={architecture} compact hoverable />
+    </div>
+
+    <a
+      href={href}
+      class="mt-7 inline-flex items-center gap-2 rounded-full border border-line px-5 py-2.5 text-sm font-semibold transition hover:border-signal hover:text-signal"
+    >
+      Read case study
+      <span aria-hidden="true" class="transition-transform group-hover/card:translate-x-1">→</span>
+    </a>
+  </div>
+</article>
+
+<script>
+  document.addEventListener('pointermove', (event) => {
+    const target = (event.target as Element | null)?.closest<HTMLElement>('[data-spotlight]');
+    if (!target) return;
+    const rect = target.getBoundingClientRect();
+    target.style.setProperty('--mx', `${event.clientX - rect.left}px`);
+    target.style.setProperty('--my', `${event.clientY - rect.top}px`);
+  });
+</script>
