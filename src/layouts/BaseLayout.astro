@@ -19,12 +19,27 @@ interface Props {
 const {
   title = 'Swetha Ganesh — Full Stack Developer (React & Django)',
   description = 'Full stack developer in Chennai building React.js frontends and Django REST backends, deployed and maintained in production.',
-  image,
+  image = '/og-image.png',
 } = Astro.props;
 
 const base = Astro.site ?? Astro.url;
 const canonical = new URL(Astro.url.pathname, base);
-const ogImage = image ? new URL(image, base) : undefined;
+const ogImage = new URL(image, base);
+
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Swetha Ganesh',
+  jobTitle: 'Full Stack Developer',
+  url: new URL('/', base).href,
+  image: new URL('/og-image.png', base).href,
+  email: 'mailto:ggswetha25@gmail.com',
+  address: { '@type': 'PostalAddress', addressLocality: 'Chennai', addressCountry: 'IN' },
+  worksFor: { '@type': 'Organization', name: 'extendedIDEA' },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Guru Nanak College' },
+  knowsAbout: ['React', 'Django', 'Django REST Framework', 'PostgreSQL', 'Full stack web development'],
+  sameAs: ['https://www.linkedin.com/in/swethaganesh25', 'https://github.com/SwethaGanesh25'],
+};
 ---
 
 <!doctype html>
@@ -33,17 +48,30 @@ const ogImage = image ? new URL(image, base) : undefined;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#14211b" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="author" content="Swetha Ganesh" />
     <link rel="canonical" href={canonical} />
 
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Swetha Ganesh" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    {ogImage && <meta property="og:image" content={ogImage} />}
-    <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Swetha Ganesh, Full Stack Developer" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(person)} />
 
     <ClientRouter />
 

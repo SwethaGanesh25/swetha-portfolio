@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import StackStrip from '../components/StackStrip.astro';
+import About from '../components/About.astro';
 import ProjectsSection from '../components/ProjectsSection.astro';
 import Experience from '../components/Experience.astro';
 
@@ -21,6 +22,7 @@ const layers = [
     <StackStrip layers={layers} />
   </section>
 
+  <About />
   <ProjectsSection />
   <Experience />
 </BaseLayout>

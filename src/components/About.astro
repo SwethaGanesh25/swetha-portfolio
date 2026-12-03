@@ -1,0 +1,96 @@
+---
+const headingWords = ['I', 'like', 'owning', 'the', 'whole', 'thing'];
+
+const paragraphs = [
+  'I\'m a full stack developer in Chennai. Most of my work is web apps where I handle every layer: the React interface people use, the Django REST API behind it, the PostgreSQL schema underneath, and the Linux server it runs on.',
+  'I care about the parts users never see: privacy rules enforced on the server, logic that can be tested on its own, and code the next developer can pick up without guessing.',
+  'Since finishing my MCA I\'ve been promoted twice, from intern to developer and from trainee to full stack developer, and I\'ve built client products for real businesses.',
+];
+
+const pillars = [
+  {
+    number: '01',
+    title: 'Frontend',
+    tech: 'React · Vite · MUI · TanStack Query',
+    text: 'Responsive interfaces, built from reusable components and config instead of copy-pasted screens.',
+  },
+  {
+    number: '02',
+    title: 'Backend',
+    tech: 'Django REST · PostgreSQL · JWT',
+    text: 'APIs with a clear service layer, business rules that can be tested on their own, and privacy enforced on the server.',
+  },
+  {
+    number: '03',
+    title: 'Delivery',
+    tech: 'Linux VPS · CI · Git',
+    text: 'Deploying, monitoring and maintaining apps in production, not just running them on localhost.',
+  },
+];
+
+const facts = [
+  { label: 'Based in', value: 'Chennai, India' },
+  { label: 'Currently', value: 'Full Stack Developer, extendedIDEA' },
+  { label: 'Education', value: 'MCA, Guru Nanak College · 87%' },
+];
+---
+
+<section id="about" class="border-t border-line">
+  <div class="mx-auto max-w-6xl px-6 py-20 sm:py-28">
+    <p data-reveal class="mono-label">01 — About</p>
+
+    <div class="mt-5 grid gap-14 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
+      <div>
+        <h2 class="text-3xl font-semibold leading-tight tracking-tight sm:text-5xl">
+          {headingWords.map((word, i) => (
+            <>
+              <span class="inline-block overflow-hidden pb-1 align-bottom">
+                <span data-reveal="word" class="inline-block" style={`transition-delay: ${i * 70}ms`}>
+                  {word}
+                  {i === headingWords.length - 1 && <span class="text-signal">.</span>}
+                </span>
+              </span>{' '}
+            </>
+          ))}
+        </h2>
+
+        <div class="mt-8 space-y-5 text-lg leading-relaxed text-muted">
+          {paragraphs.map((text, i) => (
+            <p data-reveal style={`transition-delay: ${300 + i * 120}ms`}>
+              {text}
+            </p>
+          ))}
+        </div>
+      </div>
+
+      <ul class="grid content-start gap-4">
+        {pillars.map(({ number, title, tech, text }, i) => (
+          <li
+            data-reveal="right"
+            style={`transition-delay: ${150 + i * 140}ms`}
+            class="group rounded-2xl border border-line bg-ink/[0.03] p-6 transition-colors hover:border-signal/60"
+          >
+            <div class="flex items-baseline justify-between gap-4">
+              <h3 class="text-lg font-semibold">{title}</h3>
+              <span class="font-mono text-xs text-signal">{number}</span>
+            </div>
+            <p class="mono-label mt-2">{tech}</p>
+            <p class="mt-3 text-sm leading-relaxed text-muted">{text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="mt-16">
+      <div data-reveal="line" aria-hidden="true" class="h-px w-full bg-signal"></div>
+      <dl class="grid gap-6 border-b border-line py-6 sm:grid-cols-3">
+        {facts.map(({ label, value }, i) => (
+          <div data-reveal style={`transition-delay: ${400 + i * 120}ms`}>
+            <dt class="mono-label">{label}</dt>
+            <dd class="mt-2 font-medium">{value}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </div>
+</section>

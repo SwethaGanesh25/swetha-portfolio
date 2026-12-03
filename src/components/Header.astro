@@ -1,48 +1,197 @@
 ---
-const nav = [
-  { href: '/projects', label: 'Projects', index: '01', mobile: true },
-  { href: '/#experience', label: 'Experience', index: '02', mobile: false },
-  { href: '/#contact', label: 'Contact', index: '03', mobile: false },
+const links = [
+  { href: '/#about', id: 'about', label: 'About' },
+  { href: '/#projects', id: 'projects', label: 'Projects' },
+  { href: '/#experience', id: 'experience', label: 'Experience' },
+  { href: '/#contact', id: 'contact', label: 'Contact' },
 ];
-
-const path = Astro.url.pathname;
 ---
 
-<header class="sticky top-0 z-50 border-b border-line bg-paper/85 backdrop-blur">
-  <nav class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4" aria-label="Main">
-    <a href="/" class="flex items-baseline gap-3">
-      <span class="font-semibold tracking-tight">Swetha Ganesh</span>
-      <span class="mono-label hidden md:inline">Full Stack · Chennai</span>
+<header class="sticky top-0 z-50 px-4 pt-4">
+  <nav
+    aria-label="Main"
+    data-nav
+    class="mx-auto flex max-w-5xl items-center justify-between rounded-full border border-line bg-paper/60 py-2 pr-2 pl-2.5 shadow-[0_8px_30px_-12px_rgb(0_0_0/0.6)] backdrop-blur-xl transition-colors duration-300 [&.is-scrolled]:bg-paper/90"
+  >
+    <a href="/" class="flex items-center gap-2.5">
+      <span class="grid size-9 place-items-center rounded-full bg-signal font-display text-sm tracking-wide text-paper">
+        SG
+      </span>
+      <span class="hidden font-semibold tracking-tight sm:inline">Swetha Ganesh</span>
     </a>
 
-    <ul class="flex items-center gap-5 sm:gap-7">
-      {nav.map(({ href, label, index, mobile }) => {
-        const active = href === '/projects' && path.startsWith('/projects');
-        return (
-          <li class:list={[!mobile && 'hidden sm:block']}>
+    <div class="relative hidden md:block" data-nav-track>
+      <span
+        aria-hidden="true"
+        data-nav-indicator
+        class="absolute inset-y-0 left-0 rounded-full bg-ink/10 opacity-0 transition-all duration-300 ease-out"
+      >
+      </span>
+      <ul class="relative flex items-center">
+        {links.map(({ href, id, label }) => (
+          <li>
             <a
               href={href}
-              aria-current={active ? 'page' : undefined}
-              class:list={[
-                'font-mono text-xs uppercase tracking-wider transition-colors hover:text-signal',
-                active ? 'text-signal' : 'text-ink',
-              ]}
+              data-nav-link={id}
+              class="block rounded-full px-4 py-2 text-sm font-medium text-muted transition-colors hover:text-ink"
             >
-              <span class="mr-1 text-muted">{index}</span>{label}
+              {label}
             </a>
           </li>
-        );
-      })}
-      <li>
-        <a
-          href="/resume.pdf"
-          target="_blank"
-          rel="noopener"
-          class="border border-ink px-3 py-1.5 font-mono text-xs uppercase tracking-wider transition-colors hover:bg-ink hover:text-paper"
-        >
-          Resume ↗
-        </a>
-      </li>
-    </ul>
+        ))}
+      </ul>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <a
+        href="/resume.pdf"
+        target="_blank"
+        rel="noopener"
+        class="hidden rounded-full bg-signal px-4 py-2 text-sm font-semibold text-paper transition hover:-translate-y-0.5 sm:inline-flex"
+      >
+        Resume ↗
+      </a>
+
+      <button
+        type="button"
+        data-menu-button
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label="Open menu"
+        class="group grid size-10 place-items-center rounded-full border border-line md:hidden"
+      >
+        <span class="relative block h-3 w-4">
+          <span
+            class="absolute top-0 left-0 h-0.5 w-4 rounded-full bg-ink transition-transform duration-300 group-[.is-open]:translate-y-[5px] group-[.is-open]:rotate-45"
+          >
+          </span>
+          <span
+            class="absolute bottom-0 left-0 h-0.5 w-4 rounded-full bg-ink transition-transform duration-300 group-[.is-open]:-translate-y-[5px] group-[.is-open]:-rotate-45"
+          >
+          </span>
+        </span>
+      </button>
+    </div>
   </nav>
+
+  <div
+    id="mobile-menu"
+    data-menu
+    hidden
+    class="mx-auto mt-3 max-w-5xl rounded-3xl border border-line bg-paper/95 p-6 shadow-2xl backdrop-blur-xl md:hidden"
+  >
+    <ul>
+      {links.map(({ href, label }, i) => (
+        <li>
+          <a
+            href={href}
+            data-menu-link
+            class="flex items-baseline justify-between border-b border-line py-4 text-2xl font-semibold transition-colors hover:text-signal"
+          >
+            <span>{label}</span>
+            <span class="mono-label">{String(i + 1).padStart(2, '0')}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <a
+      href="/resume.pdf"
+      target="_blank"
+      rel="noopener"
+      class="mt-6 block rounded-full bg-signal py-3 text-center font-semibold text-paper"
+    >
+      Download resume ↓
+    </a>
+  </div>
 </header>
+
+<script>
+  let cleanup: (() => void) | undefined;
+
+  function initHeader() {
+    cleanup?.();
+    cleanup = undefined;
+
+    const nav = document.querySelector<HTMLElement>('[data-nav]');
+    const track = document.querySelector<HTMLElement>('[data-nav-track]');
+    const indicator = document.querySelector<HTMLElement>('[data-nav-indicator]');
+    const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-nav-link]'));
+    const button = document.querySelector<HTMLButtonElement>('[data-menu-button]');
+    const menu = document.querySelector<HTMLElement>('[data-menu]');
+    const menuLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-menu-link]'));
+
+    let active: HTMLAnchorElement | undefined;
+
+    const moveIndicator = (link?: HTMLAnchorElement) => {
+      if (!indicator) return;
+      if (!link) {
+        indicator.style.opacity = '0';
+        links.forEach((l) => l.classList.remove('text-ink'));
+        return;
+      }
+      indicator.style.opacity = '1';
+      indicator.style.width = `${link.offsetWidth}px`;
+      indicator.style.transform = `translateX(${link.offsetLeft}px)`;
+      links.forEach((l) => l.classList.toggle('text-ink', l === link));
+    };
+
+    if (window.location.pathname.startsWith('/projects')) {
+      active = links.find((l) => l.dataset.navLink === 'projects');
+      moveIndicator(active);
+    }
+
+    const sections = links
+      .map((l) => document.getElementById(l.dataset.navLink ?? ''))
+      .filter((s): s is HTMLElement => s !== null);
+
+    const spy = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            active = links.find((l) => l.dataset.navLink === entry.target.id);
+            moveIndicator(active);
+          }
+        });
+      },
+      { rootMargin: '-45% 0px -50% 0px' },
+    );
+    sections.forEach((section) => spy.observe(section));
+
+    links.forEach((link) => link.addEventListener('mouseenter', () => moveIndicator(link)));
+    track?.addEventListener('mouseleave', () => moveIndicator(active));
+
+    const onScroll = () => {
+      nav?.classList.toggle('is-scrolled', window.scrollY > 24);
+      if (sections.length > 0 && window.scrollY < 200) {
+        active = undefined;
+        moveIndicator(undefined);
+      }
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    const setOpen = (open: boolean) => {
+      if (!button || !menu) return;
+      button.setAttribute('aria-expanded', String(open));
+      button.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      button.classList.toggle('is-open', open);
+      menu.hidden = !open;
+    };
+
+    button?.addEventListener('click', () => setOpen(menu?.hidden ?? false));
+    menuLinks.forEach((link) => link.addEventListener('click', () => setOpen(false)));
+
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setOpen(false);
+    };
+    document.addEventListener('keydown', onKey);
+
+    cleanup = () => {
+      spy.disconnect();
+      window.removeEventListener('scroll', onScroll);
+      document.removeEventListener('keydown', onKey);
+    };
+  }
+
+  document.addEventListener('astro:page-load', initHeader);
+</script>

@@ -29,7 +29,7 @@ const badges = [
           <span class="absolute inline-flex size-full rounded-full bg-signal opacity-60 motion-safe:animate-ping"></span>
           <span class="relative inline-flex size-2 rounded-full bg-signal"></span>
         </span>
-        Open to conversations · Chennai <time id="ist-clock">--:--</time> IST
+        <span class="hidden sm:inline">Open to conversations ·</span> Chennai <time id="ist-clock">--:--</time> IST
       </p>
 
       <h1
@@ -39,7 +39,7 @@ const badges = [
         Hi, I'm <br class="hidden sm:block" />Swetha Ganesh<span class="text-signal">.</span>
       </h1>
 
-      <p class="animate-rise mt-5 text-2xl font-semibold sm:text-3xl" style="animation-delay: 300ms">
+      <p class="animate-rise mt-5 text-xl font-semibold sm:text-3xl" style="animation-delay: 300ms">
         <RotatingRole client:load />
       </p>
 
@@ -64,7 +64,7 @@ const badges = [
           Download resume ↓
         </a>
 
-        <div class="ml-1 flex items-center gap-2">
+        <div class="flex items-center gap-2 sm:ml-1">
           <a
             href="https://github.com/SwethaGanesh25"
             target="_blank"
@@ -99,7 +99,7 @@ const badges = [
       </div>
     </div>
 
-    <div class="animate-rise relative mx-auto w-full max-w-[22rem] sm:max-w-[26rem]" style="animation-delay: 450ms">
+    <div class="animate-rise relative mx-auto w-full max-w-[20rem] sm:max-w-[26rem]" style="animation-delay: 450ms">
       <TiltCard client:visible>
         <div class="relative aspect-square">
           <div
@@ -114,7 +114,7 @@ const badges = [
               src={cutout}
               alt="Swetha Ganesh"
               widths={[400, 560, 700]}
-              sizes="(min-width: 640px) 26rem, 90vw"
+              sizes="(min-width: 640px) 26rem, 20rem"
               loading="eager"
               class="absolute inset-x-0 bottom-0 mx-auto h-[92%] w-auto"
             />
@@ -122,11 +122,11 @@ const badges = [
 
           {badges.map(({ icon, color, position, delay }) => (
             <div
-              class={`absolute ${position} grid size-14 place-items-center rounded-full border border-line bg-paper/80 shadow-lg backdrop-blur motion-safe:animate-float`}
+              class={`absolute ${position} grid size-12 place-items-center rounded-full border border-line bg-paper/80 shadow-lg backdrop-blur motion-safe:animate-float sm:size-14`}
               style={`animation-delay: ${delay}`}
               title={icon.title}
             >
-              <svg viewBox="0 0 24 24" class="size-6" fill={color} aria-hidden="true">
+              <svg viewBox="0 0 24 24" class="size-5 sm:size-6" fill={color} aria-hidden="true">
                 <path d={icon.path} />
               </svg>
             </div>

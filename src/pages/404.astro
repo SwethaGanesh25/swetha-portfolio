@@ -3,9 +3,54 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout title="Page not found — Swetha Ganesh">
-  <section class="mx-auto max-w-5xl px-6 py-32 text-center">
-    <p class="text-sm font-medium text-blue-600">404</p>
-    <h1 class="mt-2 text-3xl font-bold tracking-tight">This page doesn't exist.</h1>
-    <a href="/" class="mt-6 inline-block text-blue-600 hover:underline">← Back to home</a>
+  <section class="relative isolate overflow-hidden">
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
+      <div class="absolute top-0 left-1/2 size-[32rem] max-w-[120vw] -translate-x-1/2 rounded-full bg-signal/10 blur-3xl"></div>
+    </div>
+
+    <div class="mx-auto flex min-h-[72vh] max-w-3xl flex-col items-center justify-center px-6 py-24 text-center">
+      <p aria-hidden="true" class="animate-rise select-none font-display text-[clamp(7rem,30vw,15rem)] leading-none text-ink/10">
+        404
+      </p>
+
+      <p
+        class="animate-rise -mt-4 max-w-full rounded-full border border-line px-4 py-2 font-mono text-xs break-all text-muted sm:text-sm"
+        style="animation-delay: 150ms"
+      >
+        GET <span data-missing-path class="text-ink">/this-page</span> → <span class="text-signal">404 Not Found</span>
+      </p>
+
+      <h1
+        class="animate-rise mt-8 text-3xl font-semibold tracking-tight sm:text-5xl"
+        style="animation-delay: 300ms"
+      >
+        This page took a wrong turn<span class="text-signal">.</span>
+      </h1>
+      <p class="animate-rise mt-4 max-w-md text-muted" style="animation-delay: 450ms">
+        The link may be broken, or the page may have moved.
+      </p>
+
+      <div class="animate-rise mt-10 flex flex-wrap justify-center gap-3" style="animation-delay: 600ms">
+        <a
+          href="/"
+          class="rounded-full bg-signal px-6 py-3 text-sm font-semibold text-paper transition hover:-translate-y-0.5"
+        >
+          ← Back to home
+        </a>
+        <a
+          href="/projects"
+          class="rounded-full border border-line px-6 py-3 text-sm font-semibold transition hover:border-signal hover:text-signal"
+        >
+          View projects
+        </a>
+      </div>
+    </div>
   </section>
 </BaseLayout>
+
+<script>
+  document.addEventListener('astro:page-load', () => {
+    const path = document.querySelector('[data-missing-path]');
+    if (path) path.textContent = window.location.pathname;
+  });
+</script>
