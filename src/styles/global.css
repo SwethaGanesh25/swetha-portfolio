@@ -24,7 +24,7 @@
     }
   }
 
-     body {
+  body {
     background-color: var(--color-paper);
     color: var(--color-ink);
     font-family: var(--font-sans);
@@ -35,11 +35,6 @@
   ::selection {
     background-color: var(--color-signal);
     color: var(--color-paper);
-  }
-
-  ::selection {
-    background-color: var(--color-signal);
-    color: #ffffff;
   }
 
   :focus-visible {
@@ -55,6 +50,19 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--color-muted);
+}
+
+@utility section-label {
+  display: block;
+  width: 100%;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--color-ink);
 }
 
 @keyframes rise {
@@ -77,12 +85,36 @@
   }
 }
 
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
 @utility animate-rise {
   animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
 @utility animate-slide-up {
   animation: slide-up 1.1s cubic-bezier(0.7, 0, 0.2, 1) both;
+}
+
+@utility animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@utility animate-blink {
+  animation: blink 1.1s steps(1) infinite;
 }
 
 .js [data-reveal] {
@@ -97,6 +129,7 @@
   opacity: 1;
   transform: none;
 }
+
 .js [data-reveal="right"] {
   transform: translateX(2.5rem);
 }
@@ -124,11 +157,14 @@
 
 @media (prefers-reduced-motion: reduce) {
   .animate-rise,
-  .animate-slide-up {
+  .animate-slide-up,
+  .animate-float,
+  .animate-blink {
     animation: none;
   }
 
-  .js [data-reveal] {
+  .js [data-reveal],
+  .js [data-reveal="words"] [data-word] {
     opacity: 1;
     transform: none;
     transition: none;

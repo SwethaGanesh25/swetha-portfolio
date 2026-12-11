@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import StackStrip from '../components/StackStrip.astro';
 import About from '../components/About.astro';
+import Toolbox from '../components/Toolbox.astro';
 import ProjectsSection from '../components/ProjectsSection.astro';
 import Experience from '../components/Experience.astro';
 
@@ -18,11 +19,12 @@ const layers = [
   <Hero />
 
   <section class="mx-auto max-w-6xl px-6 py-16 sm:py-20" data-reveal>
-    <p class="mono-label mb-5">How I build — end to end</p>
+    <p class="section-label mb-6">How I build — end to end</p>
     <StackStrip layers={layers} />
   </section>
 
   <About />
+  <Toolbox />
   <ProjectsSection />
   <Experience />
 </BaseLayout>

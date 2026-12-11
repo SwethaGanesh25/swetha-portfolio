@@ -1,6 +1,8 @@
 ---
 const links = [
   { href: '/#about', id: 'about', label: 'About' },
+    { href: '/#toolbox', id: 'toolbox', label: 'Toolbox' },
+
   { href: '/#projects', id: 'projects', label: 'Projects' },
   { href: '/#experience', id: 'experience', label: 'Experience' },
   { href: '/#contact', id: 'contact', label: 'Contact' },
@@ -13,12 +15,29 @@ const links = [
     data-nav
     class="mx-auto flex max-w-5xl items-center justify-between rounded-full border border-line bg-paper/60 py-2 pr-2 pl-2.5 shadow-[0_8px_30px_-12px_rgb(0_0_0/0.6)] backdrop-blur-xl transition-colors duration-300 [&.is-scrolled]:bg-paper/90"
   >
-    <a href="/" class="flex items-center gap-2.5">
-      <span class="grid size-9 place-items-center rounded-full bg-signal font-display text-sm tracking-wide text-paper">
-        SG
+    <a href="/" class="group flex items-center gap-2.5" aria-label="Swetha Ganesh, home">
+      <span
+        class="grid size-9 place-items-center rounded-xl bg-linear-to-br from-signal to-[#e8913a] text-paper shadow-[0_6px_20px_-6px] shadow-signal/60 transition-transform duration-300 group-hover:scale-105 group-hover:-rotate-6"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          class="size-5"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.4"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="m8 7-5 5 5 5" />
+          <path d="m16 7 5 5-5 5" />
+          <path d="m13.5 4.5-3 15" />
+        </svg>
       </span>
-      <span class="hidden font-semibold tracking-tight sm:inline">Swetha Ganesh</span>
-    </a>
+      <span class="hidden font-semibold tracking-tight sm:inline">
+        Swetha Ganesh<span class="ml-0.5 text-signal motion-safe:animate-blink" aria-hidden="true">_</span>
+      </span>
+    </a> 
 
     <div class="relative hidden md:block" data-nav-track>
       <span
@@ -33,7 +52,7 @@ const links = [
             <a
               href={href}
               data-nav-link={id}
-              class="block rounded-full px-4 py-2 text-sm font-medium text-muted transition-colors hover:text-ink"
+              class="block rounded-full px-3 py-2 text-sm font-medium text-muted transition-colors hover:text-ink lg:px-4"
             >
               {label}
             </a>
@@ -81,7 +100,7 @@ const links = [
     class="mx-auto mt-3 max-w-5xl rounded-3xl border border-line bg-paper/95 p-6 shadow-2xl backdrop-blur-xl md:hidden"
   >
     <ul>
-      {links.map(({ href, label }, i) => (
+      {links.map(({ href, label }) => (
         <li>
           <a
             href={href}
@@ -89,7 +108,7 @@ const links = [
             class="flex items-baseline justify-between border-b border-line py-4 text-2xl font-semibold transition-colors hover:text-signal"
           >
             <span>{label}</span>
-            <span class="mono-label">{String(i + 1).padStart(2, '0')}</span>
+            <span aria-hidden="true" class="text-signal">→</span>
           </a>
         </li>
       ))}
