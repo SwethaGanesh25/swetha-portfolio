@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --font-display: "Anton", "IBM Plex Sans", sans-serif;
 
   --color-paper: #0d1626;
@@ -53,16 +53,42 @@
 }
 
 @utility section-label {
-  display: block;
-  width: 100%;
-  font-family: var(--font-mono);
-  font-size: 0.875rem;
+  position: relative;
+  display: table;
+  margin-inline: auto;
+  font-family: var(--font-sans);
+  font-size: clamp(1.75rem, 1rem + 2.5vw, 3rem);
   font-weight: 600;
-  line-height: 1.4;
+  line-height: 1;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   text-align: center;
-  color: var(--color-ink);
+  margin-bottom: 0.75rem;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--color-ink);
+  background-image: linear-gradient(90deg, var(--color-ink) 0 50%, transparent 50% 100%);
+  background-size: 200% 100%;
+  background-position: 0 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: clamp(1.25rem, 5vw, 4.5rem);
+    height: 2px;
+    background-color: var(--color-signal);
+  }
+
+  &::before {
+    right: calc(100% + 1.25rem);
+  }
+
+  &::after {
+    left: calc(100% + 1.25rem);
+  }
 }
 
 @keyframes rise {
@@ -153,6 +179,16 @@
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 1.2s cubic-bezier(0.7, 0, 0.2, 1);
+}
+.js .section-label[data-reveal] {
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1),
+    background-position 1.4s cubic-bezier(0.7, 0, 0.2, 1) 0.3s;
+}
+
+.js .section-label[data-reveal]:not(.is-visible) {
+  background-position: 100% 0;
 }
 
 @media (prefers-reduced-motion: reduce) {
