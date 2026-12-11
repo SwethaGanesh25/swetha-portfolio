@@ -140,7 +140,7 @@ function displayColor(hex: string) {
   const g = parseInt(hex.slice(2, 4), 16);
   const b = parseInt(hex.slice(4, 6), 16);
   const luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b;
-  return luminance > 120 ? `#${hex}` : '#ece8dc';
+  return luminance > 120 ? `#${hex}` : '#e8edf5';
 }
 
 const items = skills.map((skill) => {
@@ -295,7 +295,7 @@ const items = skills.map((skill) => {
     overflow: hidden;
     border-radius: 1.75rem;
     border: 1px solid var(--color-line);
-    background-color: #17261f;
+    background-color: #121d33;
     cursor: pointer;
     transform-style: preserve-3d;
     transition:

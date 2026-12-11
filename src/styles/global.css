@@ -5,12 +5,12 @@
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --font-display: "Anton", "IBM Plex Sans", sans-serif;
 
-  --color-paper: #14211b;
-  --color-ink: #ece8dc;
-  --color-muted: #9aa79f;
-  --color-line: #2b3b33;
+  --color-paper: #0d1626;
+  --color-ink: #e8edf5;
+  --color-muted: #94a3b8;
+  --color-line: #23314a;
   --color-signal: #f2b544;
-  --color-grid: rgb(236 232 220 / 0.04);
+  --color-grid: rgb(232 237 245 / 0.04);
 }
 
 @layer base {
