@@ -1,120 +1,134 @@
 ---
 import * as icons from 'simple-icons';
 
-type Level = 'production' | 'comfortable' | 'learning';
+type Level = 'Production' | 'Comfortable';
 
-interface Tool {
+interface Skill {
   name: string;
   slug: string;
   level: Level;
-  projects?: string[];
+  tagline: string;
+  detail: string;
+  projects: string[];
 }
 
-interface Layer {
-  title: string;
-  note: string;
-  span: string;
-  tools: Tool[];
-}
-
-const projectLabels: Record<string, string> = {
-  lyfwithyou: 'LyfWithYou',
-  dds: 'Digital Dream Studios',
-  govt: 'Govt. agriculture platform',
-  shopmate: 'ShopMate',
-  client: 'Client websites',
-  wrightlogic: 'Wright Logic',
-  portfolio: 'This portfolio',
-};
-
-const layers: Layer[] = [
+const skills: Skill[] = [
   {
-    title: 'Interface',
-    note: 'What people see and click',
-    span: 'lg:col-span-2',
-    tools: [
-      { name: 'React', slug: 'react', level: 'production', projects: ['lyfwithyou', 'dds', 'shopmate'] },
-      { name: 'JavaScript', slug: 'javascript', level: 'production', projects: ['lyfwithyou', 'dds', 'shopmate', 'govt', 'client'] },
-      { name: 'Vite', slug: 'vite', level: 'production', projects: ['lyfwithyou', 'dds'] },
-      { name: 'Material UI', slug: 'mui', level: 'production', projects: ['lyfwithyou', 'dds'] },
-      { name: 'HTML5', slug: 'html5', level: 'production', projects: ['client', 'lyfwithyou', 'dds', 'shopmate'] },
-      { name: 'CSS', slug: 'css', level: 'production', projects: ['client', 'lyfwithyou', 'dds', 'shopmate'] },
-      { name: 'Tailwind CSS', slug: 'tailwindcss', level: 'comfortable', projects: ['portfolio'] },
-      { name: 'Bootstrap', slug: 'bootstrap', level: 'comfortable', projects: ['shopmate'] },
-    ],
+    name: 'React',
+    slug: 'react',
+    level: 'Production',
+    tagline: 'Interfaces people actually use',
+    detail:
+      'Component-driven frontends with Vite: config-driven forms, multi-step wizards, calendars and dashboards that stay responsive on every screen.',
+    projects: ['LyfWithYou', 'Digital Dream Studios', 'ShopMate'],
   },
   {
-    title: 'API & logic',
-    note: 'Business rules and endpoints',
-    span: 'lg:col-span-2',
-    tools: [
-      { name: 'Python', slug: 'python', level: 'production', projects: ['lyfwithyou', 'dds', 'shopmate'] },
-      { name: 'Django', slug: 'django', level: 'production', projects: ['lyfwithyou', 'dds', 'shopmate'] },
-      { name: 'Django REST', slug: 'django', level: 'production', projects: ['lyfwithyou', 'dds', 'shopmate'] },
-      { name: 'WordPress', slug: 'wordpress', level: 'production', projects: ['client'] },
-      { name: 'Node.js', slug: 'nodedotjs', level: 'comfortable', projects: ['govt'] },
-      { name: 'Express', slug: 'express', level: 'comfortable', projects: ['govt'] },
-      { name: 'Laravel', slug: 'laravel', level: 'comfortable', projects: ['wrightlogic'] },
-      { name: 'PHP', slug: 'php', level: 'comfortable', projects: ['wrightlogic', 'client'] },
-    ],
+    name: 'JavaScript',
+    slug: 'javascript',
+    level: 'Production',
+    tagline: 'The language across the stack',
+    detail: 'Modern JavaScript in every React frontend, and in Node.js APIs on the backend.',
+    projects: ['LyfWithYou', 'Digital Dream Studios', 'ShopMate', 'Govt. agriculture platform'],
   },
   {
-    title: 'Integrations',
-    note: 'Auth, payments and AI',
-    span: 'md:col-span-1 lg:col-span-2',
-    tools: [
-      { name: 'JWT', slug: 'jsonwebtokens', level: 'production', projects: ['dds', 'govt', 'shopmate'] },
-      { name: 'Razorpay', slug: 'razorpay', level: 'production', projects: ['lyfwithyou'] },
-      { name: 'Gemini API', slug: 'googlegemini', level: 'production', projects: ['lyfwithyou'] },
-      { name: 'Stripe', slug: 'stripe', level: 'comfortable', projects: ['shopmate'] },
-      { name: 'Twilio', slug: 'twilio', level: 'comfortable', projects: ['govt'] },
-    ],
+    name: 'Material UI',
+    slug: 'mui',
+    level: 'Production',
+    tagline: 'Consistent, polished components',
+    detail: 'Themed components for dashboards, multi-step forms and booking calendars, kept consistent across every page.',
+    projects: ['LyfWithYou', 'Digital Dream Studios'],
   },
   {
-    title: 'Data',
-    note: 'Where it all lives',
-    span: 'lg:col-span-1',
-    tools: [
-      { name: 'PostgreSQL', slug: 'postgresql', level: 'production', projects: ['lyfwithyou', 'dds'] },
-      { name: 'MySQL', slug: 'mysql', level: 'production', projects: ['govt', 'shopmate', 'client'] },
-      { name: 'Redis', slug: 'redis', level: 'comfortable', projects: ['govt'] },
-      { name: 'MongoDB', slug: 'mongodb', level: 'comfortable' },
-      { name: 'SQL Server', slug: 'microsoftsqlserver', level: 'comfortable' },
-      { name: 'Supabase', slug: 'supabase', level: 'comfortable' },
-    ],
+    name: 'Python',
+    slug: 'python',
+    level: 'Production',
+    tagline: 'The engine behind my backends',
+    detail: 'The language behind my Django backends, from business logic to automated tests.',
+    projects: ['LyfWithYou', 'Digital Dream Studios', 'ShopMate'],
   },
   {
-    title: 'Delivery',
-    note: 'Shipping and maintaining',
-    span: 'md:col-span-2 lg:col-span-1',
-    tools: [
-      { name: 'Linux', slug: 'linux', level: 'production', projects: ['lyfwithyou'] },
-      { name: 'Git', slug: 'git', level: 'production', projects: ['lyfwithyou', 'dds', 'govt', 'shopmate', 'client', 'portfolio'] },
-      { name: 'GitHub', slug: 'github', level: 'production', projects: ['lyfwithyou', 'dds', 'govt', 'shopmate', 'portfolio'] },
-      { name: 'GitHub Actions', slug: 'githubactions', level: 'production', projects: ['lyfwithyou'] },
-      { name: 'Postman', slug: 'postman', level: 'comfortable', projects: ['lyfwithyou', 'dds', 'govt', 'shopmate'] },
-      { name: 'Astro', slug: 'astro', level: 'comfortable', projects: ['portfolio'] },
-    ],
+    name: 'Django REST Framework',
+    slug: 'django',
+    level: 'Production',
+    tagline: 'APIs with real business rules',
+    detail:
+      'REST APIs with a clear service layer, authentication, and privacy rules enforced on the server rather than hidden in the UI.',
+    projects: ['LyfWithYou', 'Digital Dream Studios', 'ShopMate'],
+  },
+  {
+    name: 'PostgreSQL',
+    slug: 'postgresql',
+    level: 'Production',
+    tagline: 'Data that stays correct',
+    detail:
+      'Relational schemas and queries behind two-way matching, search with 15+ filters, bookings and payment tracking.',
+    projects: ['LyfWithYou', 'Digital Dream Studios'],
+  },
+  {
+    name: 'MySQL',
+    slug: 'mysql',
+    level: 'Production',
+    tagline: 'Reliable relational storage',
+    detail: 'Schemas and CRUD for a government agriculture platform, an e-commerce store and WordPress sites.',
+    projects: ['Govt. agriculture platform', 'ShopMate', 'Client websites'],
+  },
+  {
+    name: 'Node.js & Express',
+    slug: 'nodedotjs',
+    level: 'Comfortable',
+    tagline: 'JavaScript on the server',
+    detail: 'Backend modules and REST APIs with JWT authentication, Redis caching and Twilio SMS alerts.',
+    projects: ['Govt. agriculture platform'],
+  },
+  {
+    name: 'Laravel & PHP',
+    slug: 'laravel',
+    level: 'Comfortable',
+    tagline: 'Where I started on the backend',
+    detail: 'Dynamic web applications with Laravel during my internship, and PHP for WordPress customisation.',
+    projects: ['Wright Logic', 'Client websites'],
+  },
+  {
+    name: 'WordPress',
+    slug: 'wordpress',
+    level: 'Production',
+    tagline: 'Client sites that ship',
+    detail: 'Custom themes and plugins for client businesses, built and maintained at extendedIDEA.',
+    projects: ['Client websites'],
+  },
+  {
+    name: 'Razorpay',
+    slug: 'razorpay',
+    level: 'Production',
+    tagline: 'Payments, done properly',
+    detail: 'Four paid plans with launch pricing that changes by date automatically, and 18% GST added at checkout.',
+    projects: ['LyfWithYou'],
+  },
+  {
+    name: 'Gemini API',
+    slug: 'googlegemini',
+    level: 'Production',
+    tagline: 'AI where it actually helps',
+    detail: "Rewrites members' free-form \"About me\" text, written in any language, into a clean profile paragraph.",
+    projects: ['LyfWithYou'],
+  },
+  {
+    name: 'Linux & deployment',
+    slug: 'linux',
+    level: 'Production',
+    tagline: 'From localhost to production',
+    detail: 'Deploying Django and React apps to a Linux VPS, with CI checks (ruff and pytest) running on every push.',
+    projects: ['LyfWithYou'],
+  },
+  {
+    name: 'Git & GitHub',
+    slug: 'git',
+    level: 'Production',
+    tagline: 'Every change, tracked',
+    detail: 'Feature branches, pull requests and clean commit history on every project, including this portfolio.',
+    projects: ['Every project'],
   },
 ];
-
-const dailyDriverNames = [
-  { name: 'React', role: 'Interface' },
-  { name: 'Django REST', role: 'API' },
-  { name: 'PostgreSQL', role: 'Data' },
-  { name: 'Linux', role: 'Server' },
-];
-
-const levelInfo: Record<Level, { label: string; desc: string }> = {
-  production: { label: 'Production', desc: 'used in shipped client work' },
-  comfortable: { label: 'Comfortable', desc: 'used in real projects' },
-  learning: { label: 'Learning', desc: 'actively learning' },
-};
-
-const allTools = layers.flatMap((layer) => layer.tools);
-const levelsInUse = (['production', 'comfortable', 'learning'] as Level[]).filter((level) =>
-  allTools.some((t) => t.level === level),
-);
 
 function getIcon(slug: string) {
   const key = 'si' + slug.charAt(0).toUpperCase() + slug.slice(1);
@@ -129,224 +143,347 @@ function displayColor(hex: string) {
   return luminance > 120 ? `#${hex}` : '#ece8dc';
 }
 
-const realProjects = (tool: Tool) => (tool.projects ?? []).filter((p) => p !== 'portfolio');
-
-const dailyDrivers = dailyDriverNames.map(({ name, role }) => {
-  const tool = allTools.find((t) => t.name === name)!;
-  const icon = getIcon(tool.slug);
-  const count = realProjects(tool).length;
-  return {
-    ...tool,
-    role,
-    icon,
-    color: icon ? displayColor(icon.hex) : '#f2b544',
-    countLabel: `${count} ${count === 1 ? 'project' : 'projects'}`,
-  };
+const items = skills.map((skill) => {
+  const icon = getIcon(skill.slug);
+  return { ...skill, icon, color: icon ? displayColor(icon.hex) : '#f2b544' };
 });
-
-const ribbonTools = allTools.map((tool) => {
-  const icon = getIcon(tool.slug);
-  return { name: tool.name, icon, color: icon ? displayColor(icon.hex) : '#f2b544' };
-});
-const half = Math.ceil(ribbonTools.length / 2);
-const ribbons = [ribbonTools.slice(0, half), ribbonTools.slice(half)];
 ---
 
-<section id="toolbox" class="border-t border-line">
+<section id="toolbox" class="overflow-x-clip border-t border-line">
   <div class="mx-auto max-w-6xl px-6 py-20 sm:py-28">
     <p data-reveal class="section-label">Toolbox</p>
 
-    <div data-reveal class="flex flex-wrap items-end justify-between gap-6">
-      <div>
-        <h2 class="mt-5 text-3xl font-semibold leading-tight tracking-tight sm:text-5xl">
-          What I build with<span class="text-signal">.</span>
-        </h2>
-        <p class="mt-4 max-w-xl text-muted">
-          From the interface down to the server. Hover any tool to see where I've used it.
-        </p>
-      </div>
-      <div class="flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted">
-        {levelsInUse.map((level) => (
-          <p class="flex items-center gap-2">
-            {level === 'production' && <span class="size-2 rounded-full bg-signal" aria-hidden="true"></span>}
-            {level === 'comfortable' && <span class="size-2 rounded-full border border-signal" aria-hidden="true"></span>}
-            {level === 'learning' && (
-              <span class="size-2 rounded-full border border-dashed border-muted" aria-hidden="true"></span>
-            )}
-            <span>
-              <span class="text-ink">{levelInfo[level].label}</span>: {levelInfo[level].desc}
-            </span>
-          </p>
+    <div data-reveal class="mt-5 text-center">
+      <h2 class="text-3xl font-semibold leading-tight tracking-tight sm:text-5xl">
+        What I build with<span class="text-signal">.</span>
+      </h2>
+      <p class="mx-auto mt-4 max-w-xl text-muted">
+        {items.length} technologies I've used in real projects, each with where I used it. Swipe, drag or use
+        the arrows.
+      </p>
+    </div>
+
+    <div
+      data-reveal
+      data-coverflow
+      role="region"
+      aria-roledescription="carousel"
+      aria-label="Technologies I use"
+      tabindex="0"
+      class="relative mt-14 outline-none"
+    >
+      <div class="stage">
+        {items.map(({ name, level, tagline, detail, projects, icon, color }, i) => (
+          <article
+            data-slide
+            data-index={i}
+            role="group"
+            aria-roledescription="slide"
+            aria-label={`${i + 1} of ${items.length}: ${name}`}
+            class="card"
+            style={`--brand: ${color}`}
+          >
+            <div class="card-glow" aria-hidden="true"></div>
+            <div class="relative flex h-full flex-col p-7 sm:p-8">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-xs text-muted">
+                  {String(i + 1).padStart(2, '0')} / {String(items.length).padStart(2, '0')}
+                </span>
+                <span
+                  class:list={[
+                    'rounded-full border px-2.5 py-1 font-mono text-[0.65rem] uppercase tracking-wider',
+                    level === 'Production'
+                      ? 'border-signal/40 bg-signal/10 text-signal'
+                      : 'border-line bg-paper/60 text-muted',
+                  ]}
+                >
+                  {level}
+                </span>
+              </div>
+
+              <div class="mt-8 grid size-20 place-items-center rounded-2xl border border-line bg-paper/70 shadow-[0_20px_40px_-20px] shadow-[var(--brand)]">
+                {icon ? (
+                  <svg viewBox="0 0 24 24" class="size-11" fill="var(--brand)" aria-hidden="true">
+                    <path d={icon.path} />
+                  </svg>
+                ) : (
+                  <span class="font-display text-3xl text-signal">{name.charAt(0)}</span>
+                )}
+              </div>
+
+              <h3 class="mt-6 text-2xl font-semibold tracking-tight sm:text-3xl">{name}</h3>
+              <p class="mt-1 font-medium text-signal">{tagline}</p>
+              <p class="mt-4 text-sm leading-relaxed text-muted sm:text-base">{detail}</p>
+
+              <div class="mt-auto pt-6">
+                <p class="mono-label">Used in</p>
+                <ul class="mt-2 flex flex-wrap gap-2">
+                  {projects.map((project) => (
+                    <li class="rounded-full border border-line bg-paper/60 px-3 py-1 text-xs sm:text-sm">{project}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </article>
         ))}
       </div>
-    </div>
 
-    <div class="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-      <div
-        data-reveal
-        class="relative overflow-hidden rounded-3xl border border-line bg-linear-to-br from-signal/[0.08] via-ink/[0.02] to-transparent p-6 sm:p-8 md:col-span-2 lg:row-span-2"
-      >
-        <div aria-hidden="true" class="pointer-events-none absolute -top-24 -right-24 size-64 rounded-full bg-signal/15 blur-3xl"></div>
-        <p class="font-mono text-xs text-signal">Core</p>
-        <h3 class="mt-1 text-2xl font-semibold tracking-tight">Daily drivers</h3>
-        <p class="mt-1 text-sm text-muted">The four tools behind almost everything I ship.</p>
+      <div class="mt-8 flex items-center justify-center gap-5">
+        <button
+          type="button"
+          data-prev
+          aria-label="Previous technology"
+          class="grid size-11 shrink-0 place-items-center rounded-full border border-line transition hover:border-signal hover:text-signal"
+        >
+          ←
+        </button>
 
-        <ul class="mt-8 grid grid-cols-2 gap-3">
-          {dailyDrivers.map(({ name, role, icon, color, countLabel, level }) => (
-            <li
-              class="group rounded-2xl border border-line bg-paper/60 p-4 transition duration-300 hover:-translate-y-1 hover:border-[var(--brand)] sm:p-5"
-              style={`--brand: ${color}`}
+        <div class="flex flex-wrap items-center justify-center gap-1.5">
+          {items.map(({ name }, i) => (
+            <button
+              type="button"
+              data-dot={i}
+              aria-label={`Show ${name}`}
+              class="dot h-2 w-2 rounded-full bg-line transition-all duration-300"
             >
-              {icon ? (
-                <svg
-                  viewBox="0 0 24 24"
-                  class="size-10 transition-transform duration-300 group-hover:scale-110 sm:size-12"
-                  fill="var(--brand)"
-                  aria-hidden="true"
-                >
-                  <path d={icon.path} />
-                </svg>
-              ) : (
-                <span class="grid size-10 place-items-center rounded-xl bg-signal/20 font-display text-xl text-signal sm:size-12">
-                  {name.charAt(0)}
-                </span>
-              )}
-              <p class="mono-label mt-4">{role}</p>
-              <p class="mt-1 text-lg font-semibold">{name}</p>
-              <p class="mt-1 text-xs text-muted">
-                {countLabel} · {levelInfo[level].label}
-              </p>
-            </li>
+            </button>
           ))}
-        </ul>
+        </div>
+
+        <button
+          type="button"
+          data-next
+          aria-label="Next technology"
+          class="grid size-11 shrink-0 place-items-center rounded-full border border-line transition hover:border-signal hover:text-signal"
+        >
+          →
+        </button>
       </div>
 
-      {layers.map(({ title, note, span, tools }, i) => (
-        <div
-          data-reveal
-          style={`transition-delay: ${(i + 1) * 80}ms`}
-          class:list={['rounded-3xl border border-line bg-ink/[0.02] p-6 transition-colors hover:border-signal/40', span]}
-        >
-          <div class="flex items-baseline justify-between gap-4">
-            <h3 class="text-lg font-semibold">{title}</h3>
-            <span class="mono-label">{tools.length}</span>
-          </div>
-          <p class="text-sm text-muted">{note}</p>
-
-          <ul class="mt-5 flex flex-wrap gap-2">
-            {tools.map(({ name, slug, level, projects = [] }) => {
-              const icon = getIcon(slug);
-              const color = icon ? displayColor(icon.hex) : '#f2b544';
-              const usedIn = projects.map((p) => projectLabels[p]).filter(Boolean);
-              return (
-                <li class="group/tool relative" style={`--brand: ${color}`}>
-                  <span
-                    tabindex="0"
-                    class="inline-flex items-center gap-2 rounded-full border border-line bg-ink/[0.03] py-1.5 pr-3 pl-2 text-sm font-medium transition duration-300 outline-none hover:-translate-y-0.5 hover:border-[var(--brand)] focus-visible:border-[var(--brand)]"
-                  >
-                    {icon ? (
-                      <svg viewBox="0 0 24 24" class="size-4 shrink-0" fill="var(--brand)" aria-hidden="true">
-                        <path d={icon.path} />
-                      </svg>
-                    ) : (
-                      <span
-                        aria-hidden="true"
-                        class="grid size-4 shrink-0 place-items-center rounded bg-signal/20 font-mono text-[0.6rem] font-semibold text-signal"
-                      >
-                        {name.charAt(0)}
-                      </span>
-                    )}
-                    {name}
-                    {level === 'production' && (
-                      <span class="size-1.5 shrink-0 rounded-full bg-signal" aria-label="Production"></span>
-                    )}
-                    {level === 'comfortable' && (
-                      <span class="size-1.5 shrink-0 rounded-full border border-signal" aria-label="Comfortable"></span>
-                    )}
-                    {level === 'learning' && (
-                      <span class="size-2 shrink-0 rounded-full border border-dashed border-muted" aria-label="Learning"></span>
-                    )}
-                  </span>
-
-                  <span
-                    role="tooltip"
-                    class="pointer-events-none absolute bottom-full left-1/2 z-20 mb-2 w-max max-w-[15rem] -translate-x-1/2 translate-y-1 rounded-lg border border-line bg-paper px-3 py-2 text-left text-xs opacity-0 shadow-xl transition group-focus-within/tool:translate-y-0 group-focus-within/tool:opacity-100 group-hover/tool:translate-y-0 group-hover/tool:opacity-100"
-                  >
-                    <span class="mono-label block">{levelInfo[level].label}</span>
-                    <span class="mt-1 block text-ink">
-                      {usedIn.length > 0 ? `Used in: ${usedIn.join(', ')}` : levelInfo[level].desc}
-                    </span>
-                  </span>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      ))}
+      <p data-live class="sr-only" aria-live="polite"></p>
     </div>
 
-    <div data-reveal class="mt-4 space-y-3 overflow-hidden rounded-3xl border border-line bg-ink/[0.02] py-6">
-      {ribbons.map((items, row) => (
-        <div class="marquee">
-          <div class:list={['marquee-track', row === 1 && 'reverse']}>
-            {[0, 1].map((copy) => (
-              <ul class="flex shrink-0 items-center" aria-hidden={copy === 1 ? 'true' : undefined} class:list={[copy === 1 && 'marquee-copy']}>
-                {items.map(({ name, icon, color }) => (
-                  <li class="flex items-center gap-3 px-6 text-lg font-medium whitespace-nowrap text-ink/80 sm:text-xl">
-                    {icon ? (
-                      <svg viewBox="0 0 24 24" class="size-6 shrink-0" fill={color} aria-hidden="true">
-                        <path d={icon.path} />
-                      </svg>
-                    ) : (
-                      <span aria-hidden="true" class="size-2 shrink-0 rounded-full bg-signal"></span>
-                    )}
-                    {name}
-                    <span class="ml-3 text-signal/50" aria-hidden="true">✦</span>
-                  </li>
-                ))}
-              </ul>
-            ))}
-          </div>
-        </div>
-      ))}
-    </div>
+    <p data-reveal class="mt-10 text-center text-sm text-muted">
+      Also worked with Redis, Stripe, Twilio and more.
+      <a
+        href="/resume.pdf"
+        target="_blank"
+        rel="noopener"
+        class="text-ink underline decoration-signal underline-offset-4 hover:text-signal"
+      >
+        See the full list on my resume ↗
+      </a>
+    </p>
   </div>
 </section>
 
 <style>
-  .marquee {
-    mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  .stage {
+    position: relative;
+    height: 31rem;
+    perspective: 1400px;
+    touch-action: pan-y;
+    user-select: none;
   }
 
-  .marquee-track {
-    display: flex;
-    width: max-content;
-    animation: marquee 50s linear infinite;
+  .card {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: min(82vw, 22rem);
+    height: 100%;
+    overflow: hidden;
+    border-radius: 1.75rem;
+    border: 1px solid var(--color-line);
+    background-color: #17261f;
+    cursor: pointer;
+    transform-style: preserve-3d;
+    transition:
+      transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
+      opacity 0.7s ease,
+      border-color 0.5s ease,
+      box-shadow 0.5s ease;
+    will-change: transform;
   }
 
-  .marquee-track.reverse {
-    animation-direction: reverse;
+  .card.is-active {
+    cursor: default;
+    border-color: color-mix(in oklab, var(--brand) 55%, transparent);
+    box-shadow: 0 40px 80px -40px color-mix(in oklab, var(--brand) 55%, transparent);
   }
 
-  .marquee:hover .marquee-track {
-    animation-play-state: paused;
+  .card-glow {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.35;
+    background: radial-gradient(120% 70% at 100% 0%, color-mix(in oklab, var(--brand) 26%, transparent), transparent 60%);
+    transition: opacity 0.6s ease;
   }
 
-  @keyframes marquee {
-    to {
-      transform: translateX(-50%);
+  .card.is-active .card-glow {
+    opacity: 1;
+  }
+
+  .dot.is-active {
+    width: 1.5rem;
+    background-color: var(--color-signal);
+  }
+
+  @media (min-width: 640px) {
+    .stage {
+      height: 32rem;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .marquee-track {
-      width: auto;
-      flex-wrap: wrap;
-      animation: none;
-    }
-
-    .marquee-copy {
-      display: none;
+    .card,
+    .card-glow,
+    .dot {
+      transition-duration: 0.01s !important;
     }
   }
 </style>
+
+<script>
+  let cleanup: (() => void) | undefined;
+
+  function initCoverflow() {
+    cleanup?.();
+    cleanup = undefined;
+
+    const root = document.querySelector<HTMLElement>('[data-coverflow]');
+    if (!root) return;
+
+    const slides = Array.from(root.querySelectorAll<HTMLElement>('[data-slide]'));
+    const dots = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-dot]'));
+    const live = root.querySelector<HTMLElement>('[data-live]');
+    const total = slides.length;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let active = 0;
+    let timer: ReturnType<typeof setInterval> | undefined;
+
+    const circularOffset = (i: number) => {
+      let d = i - active;
+      if (d > total / 2) d -= total;
+      if (d < -total / 2) d += total;
+      return d;
+    };
+
+    const render = () => {
+      const narrow = window.innerWidth < 640;
+      const spread = narrow ? 58 : 66;
+      const tilt = narrow ? 22 : 34;
+
+      slides.forEach((slide, i) => {
+        const offset = circularOffset(i);
+        const distance = Math.abs(offset);
+        const previous = Number(slide.dataset.offset ?? offset);
+
+        if (Math.abs(previous - offset) > 2) {
+          slide.style.transition = 'none';
+        }
+
+        const scale = 1 - Math.min(distance, 3) * 0.12;
+        const opacity = distance === 0 ? 1 : distance === 1 ? 0.55 : distance === 2 ? 0.22 : 0;
+
+        slide.style.transform = `translateX(calc(-50% + ${offset * spread}%)) rotateY(${offset * -tilt}deg) scale(${scale})`;
+        slide.style.opacity = String(opacity);
+        slide.style.zIndex = String(10 - Math.min(distance, 10));
+        slide.style.pointerEvents = distance > 2 ? 'none' : 'auto';
+        slide.classList.toggle('is-active', distance === 0);
+        slide.setAttribute('aria-hidden', String(distance !== 0));
+        slide.dataset.offset = String(offset);
+
+        if (slide.style.transition === 'none') {
+          void slide.offsetWidth;
+          slide.style.transition = '';
+        }
+      });
+
+      dots.forEach((dot, i) => {
+        dot.classList.toggle('is-active', i === active);
+        dot.setAttribute('aria-current', String(i === active));
+      });
+
+      if (live) live.textContent = slides[active]?.getAttribute('aria-label') ?? '';
+    };
+
+    const go = (index: number) => {
+      active = (index + total) % total;
+      render();
+    };
+
+    const stop = () => {
+      clearInterval(timer);
+      timer = undefined;
+    };
+
+    const start = () => {
+      if (reduceMotion) return;
+      stop();
+      timer = setInterval(() => go(active + 1), 4500);
+    };
+
+    root.querySelector('[data-prev]')?.addEventListener('click', () => go(active - 1));
+    root.querySelector('[data-next]')?.addEventListener('click', () => go(active + 1));
+
+    dots.forEach((dot, i) => dot.addEventListener('click', () => go(i)));
+
+    slides.forEach((slide, i) => {
+      slide.addEventListener('click', () => {
+        if (i !== active) go(i);
+      });
+    });
+
+    root.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        go(active - 1);
+      }
+      if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        go(active + 1);
+      }
+    });
+
+    let startX = 0;
+    let dragging = false;
+    const stage = root.querySelector<HTMLElement>('.stage');
+
+    stage?.addEventListener('pointerdown', (event) => {
+      startX = event.clientX;
+      dragging = true;
+    });
+
+    stage?.addEventListener('pointerup', (event) => {
+      if (!dragging) return;
+      dragging = false;
+      const delta = event.clientX - startX;
+      if (Math.abs(delta) > 40) go(delta < 0 ? active + 1 : active - 1);
+    });
+
+    stage?.addEventListener('pointercancel', () => {
+      dragging = false;
+    });
+
+    root.addEventListener('mouseenter', stop);
+    root.addEventListener('mouseleave', start);
+    root.addEventListener('focusin', stop);
+    root.addEventListener('focusout', start);
+    root.addEventListener('touchstart', stop, { passive: true });
+
+    const onResize = () => render();
+    window.addEventListener('resize', onResize);
+
+    render();
+    start();
+
+    cleanup = () => {
+      stop();
+      window.removeEventListener('resize', onResize);
+    };
+  }
+
+  document.addEventListener('astro:page-load', initCoverflow);
+</script>
