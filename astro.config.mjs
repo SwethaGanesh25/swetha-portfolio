@@ -9,7 +9,7 @@ import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://swetha-portfolio.vercel.app',
+    site: 'https://swethaganesh-portfolio.vercel.app',
     integrations: [react(), mdx(), sitemap()],
 
   vite: {
